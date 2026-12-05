@@ -2,15 +2,21 @@
 
 A local Space Engineers 2 prototype that adds a **Player Custom Groups** category to Build > Blocks. Create named groups containing individual blocks, tools, smart tools, or blueprints. A group's type is set by its first item; different item types cannot be mixed.
 
+## Before you run it
+
+This plugin is code that runs inside Space Engineers 2 with the same access to your PC as any program you start. It is an unsigned prototype. Only build or run it if you trust its source, and test with a copy of your world.
+
 Groups are stored locally in `%APPDATA%\SpaceEngineers2\BlockGroups\groups.json`, shared across worlds. They do not modify world saves.
 
-## Install and run
+## Build and run from source
 
-1. Extract the zip to a folder.
-2. Run `launch.cmd`. It locates the Steam installation and starts SE2 with the plugin.
-3. Open a copied world, press **G**, then choose **Build > Blocks > Player Custom Groups**.
+Requires .NET 9 SDK and the retail Steam version of Space Engineers 2. From this folder, run `.\run-game.ps1`. The script locates the Steam game, builds, deploys, and launches the plugin. To build and deploy without launching, run `.\run-game.ps1 -NoLaunch`; the script prints the Steam Launch Options argument.
 
-You can also load the plugin through Steam Launch Options with `-plugins:"<full path to SE2BlockGroups.dll>"`.
+Then open a copied world, press **G**, and choose **Build > Blocks > Player Custom Groups**.
+
+## Install from a package
+
+Run `.\tools\launch.cmd` from an extracted release package. It locates the Steam installation and starts the game with the plugin. You can also load a built DLL through Steam Launch Options with `-plugins:"<full path to SE2BlockGroups.dll>"`.
 
 ## Use
 
@@ -36,6 +42,10 @@ Close the game and start Space Engineers 2 normally from Steam. If you added a `
 
 - Plugin: `%APPDATA%\SpaceEngineers2\BlockGroups\`
 - Game: `%APPDATA%\SpaceEngineers2\Temp\Logs\`
+
+## Package
+
+Run `.\package.ps1 -Version <version>` to create a distributable zip in `dist\`.
 
 ## Third-party software
 
